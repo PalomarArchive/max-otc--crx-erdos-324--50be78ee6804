@@ -1,21 +1,17 @@
-# Erdős Problem #324, conditional on L. Alpöge's four-term equation statement
+# Erdős Problem #324: Lean proof from openai/math
 
-**Credit.** D. Adkins proved in Lean that Alpöge's `FourTermEquation.Statement` implies Erdős Problem #324, with the witness (MX + 1)^7, and that (X + 1)^k works for k ≥ 7, k ≠ 8, k log 2 > ack(13, 30) (`github.com/dannyadkins/vibemath`, `notes/erdos-324`, commit `42b441a0e5`, 8 December 2026, 01:30 ET). A route through a weak form of Bombieri–Lang to (pX + 1)^e, p large, is in `1337isnot1337/solved-conjectures` (branch `research`, `erdos-324-polynomial-sidon`, 1–2 December 2026). The method is that of Cornelissen (1999, Remarque 10) and Poonen (2010): the four-term n-conjecture makes x^n + 3y^n injective. T. Tao described a Bombieri–Lang route on the erdosproblems forum (6 September 2025), citing Bresciani (2025). The problem page notes that the Lander–Parkin–Selfridge conjecture gives the answer. This repository gives an independent Lean proof of the implication from `FourTermEquation`, with the witness f = X^N, and a Lean proof of the implication from the four-term n-conjecture.
+Lean-checked proof of Erdős Problem #324 (formal-conjectures `Erdos324.erdos_324`) with no hypothesis, published 12 Dec 2026. The input is a four-term equation theorem of OpenAI's openai/math release (commit `0a7d702`, `OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception`). Version 1 (PALOMAR-2026-12-09-000013, commit `19aab13`) proved the same statement from L. Alpöge's released `FourTermEquation.Statement`, taken as a hypothesis.
 
-**Statement.** Erdős Problem #324 (a polynomial f ∈ ℤ[X] with all f(a) + f(b), 0 ≤ a < b, distinct), copied verbatim from formal-conjectures (`ErdosProblems/324.lean`) as `FCStatement`.
+**Statement.** There is a polynomial f ∈ ℤ[X] such that the sums f(a) + f(b), 0 ≤ a < b, are pairwise distinct. `Challenge.lean` copies it verbatim from formal-conjectures (commit `599cfdf`, `ErdosProblems/324.lean`).
 
-**Theorems** (`AbcCond/Erdos324.lean`, namespace `AbcCond.Erdos324`):
+**Proof.** f = (X + 1)^n for one large odd n. A collision gives a solution Y of a four-term equation with no cancelling pair. The openai/math theorem and the product formula give n·h(Y) ≤ 4c·h(Y) + C, with c and C independent of n, while h(Y) ≥ log 2. An odd n with (n − 4c)·log 2 > C rules out every collision. Files: `FourOffLines.lean`, `FourArithmetic.lean`, `FourPowers.lean`, `Solution.lean`.
 
-| Theorem | Statement | Axioms |
-|---|---|---|
-| `erdos_324_of_statement` | `FourTermEquation.Statement → FCStatement`; witness f = X^N for every N ≥ 9 with N log 2 > ack(13, 30) | propext, Classical.choice, Quot.sound |
-| `erdos_324_of_nConjecture4` | `NConjecture4 → FCStatement` (four-term n-conjecture) | propext, Classical.choice, Quot.sound |
-| `erdos_324` | the same from Alpöge's statement | also `sorryAx` until his proof is released |
+**Axioms.** `Erdos324.erdos_324` depends on propext, Classical.choice and Quot.sound.
 
-`FourTermEquation.Statement` is the statement released by L. Alpöge on 7 December 2026 (`Alpoge/`, fetched by `fetch-alpoge.sh` and checked by SHA-256; its proof is not yet released). A short paper follows in this repository.
+**Credit.** The method is that of Cornelissen (1999, Remarque 10) and Poonen (2010): a height bound for a four-term equation excludes collisions. D. Adkins proved in Lean that Alpöge's `FourTermEquation.Statement` implies #324 (`github.com/dannyadkins/vibemath`, `notes/erdos-324`, 8 December 2026). A route through a weak form of Bombieri–Lang is in `1337isnot1337/solved-conjectures` (1–2 December 2026). T. Tao described a Bombieri–Lang route on the erdosproblems forum (6 September 2025), citing Bresciani (2025). The problem page notes that the Lander–Parkin–Selfridge conjecture gives the answer.
 
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `./fetch-alpoge.sh && lake exe cache get && lake build`.
+**Build.** Lean v4.35.0-rc2, Mathlib `065356127b1d`: `lake exe cache get && lake build`. `OAI/PATCHES.md` lists the changes to the openai/math files for this toolchain; `OAI/SHA256SUMS` lists the files.
 
-**License.** Apache-2.0 for `AbcCond/`. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
+**License.** Apache-2.0. The files under `OAI/` are from openai/math, Apache-2.0 (`OAI/LICENSE`).
 
-Max Guillabert (CRX), 8 December 2026.
+AI systems (Codex, OpenAI; Claude, Anthropic) wrote the Lean proof in a research process run by CRX. No human mathematician has yet checked it. Max Guillabert (CRX), 12 December 2026.

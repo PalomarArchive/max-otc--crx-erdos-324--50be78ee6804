@@ -1,31 +1,28 @@
-module
-
-public import AbcCond
+import FourArithmetic
+import FourOffLines
+import OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException
 
 /-!
-# Proofs of the theorems of `Challenge.lean`
+# Proof of the theorem of `Challenge.lean`
 
-Each theorem is proved from the development in `AbcCond`; `FourTermEquation.Statement` comes from `Alpoge`, the
-released file with the module header.
+`OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception` is a theorem of openai/math
+(https://github.com/openai/math, commit `0a7d702`) on the four-term equation off its exceptional
+locus. The files under `OAI/` are its import closure, with the changes listed in `OAI/PATCHES.md`.
+`FourOffLines.lean`, `FourArithmetic.lean` and `FourPowers.lean` turn it into a height bound for
+`a ^ n + b ^ n = c ^ n + d ^ n` with `n` odd, which rules out every collision of `(X + 1) ^ n` for
+one large odd `n`.
 -/
 
-@[expose] public section
-
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
-
 open scoped Polynomial
+open OAI.NumberTheory.Vojta.Unbounded
 
 namespace Erdos324
 
-/-- Erdős Problem 324: there is a polynomial $f \in \mathbb{Z}[x]$ such that the sums
-$f(a) + f(b)$ with $a < b$ nonnegative integers are pairwise distinct.
-
-The conclusion is formal-conjectures `Erdos324.erdos_324`, verbatim; the hypothesis is
-`FourTermEquation.Statement`. -/
-theorem erdos_324_of_statement (h : FourTermEquation.Statement) :
-    ∃ f : ℤ[X], {(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ) :=
-  AbcCond.Erdos324.erdos_324_of_statement h
+/-- Erdős 324. A sufficiently large odd power of X + 1 works. -/
+theorem erdos_324 :
+    ∃ f : ℤ[X], {(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ) := by
+  have h := minimal_four_term_exception.1
+  exact of_four_power_bound (Four.four_power_bound h
+    (Four.exists_four_off_lines (h 2 (by norm_num))))
 
 end Erdos324
