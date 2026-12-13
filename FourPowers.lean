@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 
 open scoped Polynomial
 open Height

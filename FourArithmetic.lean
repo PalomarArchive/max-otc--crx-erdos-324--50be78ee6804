@@ -1,12 +1,16 @@
-import OAI.NumberTheory.Vojta.Unbounded.Four.ExceptionalLocus
-import OAI.NumberTheory.Vojta.Unbounded.Four.EvaluationField
-import OAI.NumberTheory.Vojta.Unbounded.LinearForms.LocalLoss
-import OAI.NumberTheory.Vojta.Unbounded.RadicalExtension
-import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Ramification
-import OAI.NumberTheory.Transcendence.Arith.Place.Product
-import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
-import Mathlib.Tactic.LinearCombination
-import FourPowers
+module
+
+public import OAI.NumberTheory.Vojta.Unbounded.Four.ExceptionalLocus
+public import OAI.NumberTheory.Vojta.Unbounded.Four.EvaluationField
+public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.LocalLoss
+public import OAI.NumberTheory.Vojta.Unbounded.RadicalExtension
+public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Ramification
+public import OAI.NumberTheory.Transcendence.Arith.Place.Product
+public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
+public import Mathlib.Tactic.LinearCombination
+public import FourPowers
+
+@[expose] public section
 
 namespace OAI.NumberTheory.Vojta.Unbounded
 open OAI.NumberTheory.Transcendence.Arith

@@ -1,6 +1,10 @@
-import FourArithmetic
-import FourOffLines
-import OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException
+module
+
+public import FourArithmetic
+public import FourOffLines
+public import OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException
+
+@[expose] public section
 
 /-!
 # Proof of the theorem of `Challenge.lean`

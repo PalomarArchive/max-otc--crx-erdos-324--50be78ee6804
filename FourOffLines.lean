@@ -1,10 +1,14 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import OAI.NumberTheory.Vojta.Unbounded.Four.ExceptionalLocus
-import OAI.NumberTheory.Vojta.Unbounded.Four.Plane.CurveField
-import OAI.NumberTheory.Vojta.Unbounded.Four.FunctionField.Zeros
-import OAI.NumberTheory.Vojta.Unbounded.Four.MarkCount
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import OAI.NumberTheory.Vojta.Unbounded.Four.ExceptionalLocus
+public import OAI.NumberTheory.Vojta.Unbounded.Four.Plane.CurveField
+public import OAI.NumberTheory.Vojta.Unbounded.Four.FunctionField.Zeros
+public import OAI.NumberTheory.Vojta.Unbounded.Four.MarkCount
+
+@[expose] public section
 
 noncomputable section
 namespace OAI.NumberTheory.Vojta.Unbounded.Four
